@@ -1,0 +1,6 @@
+generator,battery_passed,outputs_to_predict,prediction_accuracy,resists_state_recovery
+LCG (glibc-style),7/7,5,100.0%,no
+MT19937,7/7,624,100.0%,no
+xoshiro256**,7/7,4,100.0%,no
+PCG64 (numpy),7/7,published*,published*,no
+HMAC_DRBG (SHA256),7/7,inf,0.0%,YES
