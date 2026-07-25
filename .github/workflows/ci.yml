@@ -1,0 +1,21 @@
+name: rng-attacks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  run-rig:
+    # Runs the whole apparatus: every generator through the battery, then the
+    # live state-recovery attacks. The xoshiro attack asserts that the recovered
+    # state reproduces the observed outputs, so a broken attack fails the build.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install numpy scipy
+      - name: Run generators + self-verifying attacks
+        run: python pokie_rng_rig.py
